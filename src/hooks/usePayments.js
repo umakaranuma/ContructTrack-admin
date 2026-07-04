@@ -30,25 +30,6 @@ export function useUpcomingRenewals(days) {
   })
 }
 
-export function useRetryWebhook() {
-  const qc = useQueryClient()
-  return useMutation({
-    mutationFn: (paymentId) => paymentService.retryWebhook(paymentId),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['payments-failed'] }),
-  })
-}
-
-export function useResolvePayment() {
-  const qc = useQueryClient()
-  return useMutation({
-    mutationFn: ({ paymentId, note }) => paymentService.resolvePayment(paymentId, note),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['payments-failed'] })
-      qc.invalidateQueries({ queryKey: ['payments'] })
-    },
-  })
-}
-
 export function useRecordManualPayment() {
   const qc = useQueryClient()
   return useMutation({

@@ -13,6 +13,14 @@ export function useTenants(params) {
   })
 }
 
+// All packages (used by manual-payment package picker)
+export function usePackages() {
+  return useQuery({
+    queryKey: ['packages'],
+    queryFn: () => tenantService.getPackages(),
+  })
+}
+
 // Single tenant detail
 export function useTenant(tenantId) {
   return useQuery({

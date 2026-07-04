@@ -8,17 +8,9 @@ import api from './api'
 export const getPayments = (params) =>
   api.get('/api/admin/payments/', { params }).then((r) => r.data)
 
-// Failed payments queue
+// Failed payments queue (derived from the payments list with a status filter)
 export const getFailedPayments = () =>
-  api.get('/api/admin/payments/failed/').then((r) => r.data)
-
-// Retry webhook for a failed payment
-export const retryWebhook = (paymentId) =>
-  api.post(`/api/admin/payments/${paymentId}/retry-webhook/`).then((r) => r.data)
-
-// Mark a failed payment as resolved
-export const resolvePayment = (paymentId, note) =>
-  api.post(`/api/admin/payments/${paymentId}/resolve/`, { note }).then((r) => r.data)
+  api.get('/api/admin/payments/', { params: { status: 'failed', limit: 100 } }).then((r) => r.data)
 
 // Record a manual payment (bank transfer) across any tenant
 export const recordManualPayment = (data) =>

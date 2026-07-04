@@ -9,6 +9,10 @@ import api from './api'
 export const getTenants = (params) =>
   api.get('/api/admin/tenants/', { params }).then((r) => r.data)
 
+// Fetch all packages (for manual-payment package selection etc.)
+export const getPackages = () =>
+  api.get('/api/admin/packages/').then((r) => r.data)
+
 // Single tenant full detail
 export const getTenant = (tenantId) =>
   api.get(`/api/admin/tenants/${tenantId}/`).then((r) => r.data)
